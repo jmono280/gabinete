@@ -4,6 +4,10 @@ function text(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function multiline(value) {
+  return text(value).replace(/\\n/g, "\n");
+}
+
 function readMailConfig(env = process.env) {
   const host = text(env.SMTP_HOST);
   const port = Number(env.SMTP_PORT);
@@ -11,13 +15,25 @@ function readMailConfig(env = process.env) {
   const pass = text(env.SMTP_PASSWORD);
   const from = text(env.SMTP_FROM) || user;
   const notifyTo = text(env.NOTIFY_TO);
+  const confirmationSubject = text(env.MAIL_CONFIRMATION_SUBJECT);
+  const confirmationBody = multiline(env.MAIL_CONFIRMATION_BODY);
 
-  if (!host || !Number.isInteger(port) || port <= 0 || !user || !pass || !from || !notifyTo) {
+  if (
+    !host ||
+    !Number.isInteger(port) ||
+    port <= 0 ||
+    !user ||
+    !pass ||
+    !from ||
+    !notifyTo ||
+    !confirmationSubject ||
+    !confirmationBody
+  ) {
     return null;
   }
 
   const secure = env.SMTP_SECURE === "true" || port === 465;
-  return { host, port, user, pass, from, notifyTo, secure };
+  return { host, port, user, pass, from, notifyTo, secure, confirmationSubject, confirmationBody };
 }
 
 function buildMessages(suscriptor, config) {
@@ -42,8 +58,8 @@ function buildMessages(suscriptor, config) {
     {
       from: config.from,
       to: suscriptor.email,
-      subject: "Hemos recibido tu suscripción",
-      text: `Hola ${suscriptor.nombre},\n\nHemos guardado tus datos. Te escribiremos cuando haya un envío.\n`,
+      subject: config.confirmationSubject,
+      text: config.confirmationBody,
     },
   ];
 }

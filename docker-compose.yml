@@ -16,6 +16,8 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD}
       SMTP_FROM: ${SMTP_FROM}
       NOTIFY_TO: ${NOTIFY_TO}
+      MAIL_CONFIRMATION_SUBJECT: ${MAIL_CONFIRMATION_SUBJECT}
+      MAIL_CONFIRMATION_BODY: ${MAIL_CONFIRMATION_BODY}
     volumes:
       - suscriptores-data:/app/data
     healthcheck:

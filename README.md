@@ -23,6 +23,8 @@ Abre `http://localhost:3000`.
 - `SMTP_PASSWORD`: contraseña SMTP
 - `SMTP_FROM`: remitente
 - `NOTIFY_TO`: dirección que recibe el aviso de cada alta
+- `MAIL_CONFIRMATION_SUBJECT`: asunto del correo de confirmación
+- `MAIL_CONFIRMATION_BODY`: texto del correo de confirmación. Los saltos de línea se escriben como `\n`
 
 El alta se guarda aunque el correo falle. El error queda en el registro del servidor.
 
@@ -44,7 +46,7 @@ En Coolify:
 
 1. Sube este proyecto a un repositorio Git, o pega el Compose en un recurso Docker Compose.
 2. Elige la estrategia de construcción Compose.
-3. En Environment Variables, rellena `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` y `NOTIFY_TO`.
+3. En Environment Variables, rellena `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `NOTIFY_TO`, `MAIL_CONFIRMATION_SUBJECT` y `MAIL_CONFIRMATION_BODY`.
 4. Asigna un dominio al servicio `app` con el puerto interno `3000`, por ejemplo `https://suscriptores.tudominio.com:3000`.
 5. Despliega y abre ese dominio.
 
